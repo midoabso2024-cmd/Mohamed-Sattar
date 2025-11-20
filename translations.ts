@@ -103,11 +103,22 @@ export const translations = {
       { id: 'omar', name: 'عمر (الأخ)', age: 12, role: 'المحاولة البريئة والتواصل الصادق', description: 'يمثل البراءة ومحاولة فهم ما يحدث، ويقدم طرقًا بسيطة لإعادة التواصل مع أخته.' },
     ],
     storyChapters: [
-        { id: 1, title: 'الفصل الأول: الغرفة المزدوجة والمائدة الصامتة', summary: 'في ظل صمت موحش، تجلس فريدة على مائدة العشاء منعزلة تمامًا عن عائلتها، غارقة في الضوء الأزرق لهاتفها، بينما يراقبها والدها بعجز وألم.', fullContent: chapter1AR },
-        { id: 2, title: 'الفصل الثاني: الشرخ الأول.. صرخة الوردة السوداء', summary: 'يتعمق الانفصال عندما ترفض فريدة زيارة عائلية بسبب ضعف الإنترنت، وتكشف عن صرخة يائسة للمساعدة في منشور قديم لم يفهمه أحد.', fullContent: chapter2AR },
-        { id: 3, title: 'الفصل الثالث: الانكشاف.. العالم في طنين', summary: 'تتصاعد حالة فريدة إلى غيبوبة نفسية، حيث تفشل في الاستجابة لمعلمها وتكتشف رسوبها، لكن الصدمة الحقيقية تأتي من خبر مأساوي عن طالبة أخرى.', fullContent: chapter3AR },
-        { id: 4, title: 'الفصل الرابع: الانهيار الكبير.. ثمن الكذب', summary: 'يواجه الأب فريدة بكذبها، وفي ذروة الغضب، يحطم هاتفها. هذا الانهيار المادي يطلق العنان لانهيار عاطفي كامل، وتدرك فريدة الحقيقة المأساوية وراء نداءاتها الصامتة.', fullContent: chapter4AR },
-        { id: 5, title: 'الفصل الخامس: الصمت قبل العاصفة (صفحة جديدة)', summary: 'تبدأ المصالحة بدعم صامت من الأم، تليها خطوات عملية نحو التعافي. حوار صادق مع الأب يعيد بناء الثقة، ويضع قواعد جديدة لمستقبل أفضل.', fullContent: chapter5AR },
+        { 
+            id: 1, 
+            title: 'الفصل الأول: الهروب إلى الضوء الأزرق', 
+            summary: 'في ظل صمت موحش، تجلس فريدة على مائدة العشاء منعزلة تمامًا عن عائلتها، غارقة في الضوء الأزرق لهاتفها، بينما يراقبها والدها بعجز وألم.', 
+            fullContent: chapter1AR,
+            images: [
+                "https://scontent.fcai20-1.fna.fbcdn.net/v/t39.30808-6/585421236_122103244581122002_5510319638998045162_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_ohc=qVHVbDPjrJkQ7kNvwEIrnsK&_nc_oc=AdnpNmdbSuGRxcvbSK4ZfDqiX5KcVRp-EjJ3APoZbHflwE31DRC4FtRQTe0axH2XTrg&_nc_zt=23&_nc_ht=scontent.fcai20-1.fna&_nc_gid=9r409FICO8aK9o7EKmEPIQ&oh=00_AfjiWOJcXQBEmXw_TE0FQdrpBriBOqajC6jLu4sxCuR-pQ&oe=6925643C",
+                "https://scontent.fcai20-6.fna.fbcdn.net/v/t39.30808-6/585558521_122103244473122002_3370008520812185552_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_ohc=zjuSu0EGIcEQ7kNvwF0vqB7&_nc_oc=AdmP9vPxWll33yDZI4QyHJWP0Rj5o5IA_HKfXutepRX4HIVtAO_5UCF6NAyYYFS45jg&_nc_zt=23&_nc_ht=scontent.fcai20-6.fna&_nc_gid=9r409FICO8aK9o7EKmEPIQ&oh=00_AfjzNTVehaMflKNqyA1LW7_AODTs2s8o3dUsFsuhD2q_ww&oe=69255945",
+                "https://scontent.fcai20-5.fna.fbcdn.net/v/t39.30808-6/587208727_122103244389122002_7281313954621388638_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_ohc=thks_NSfGoIQ7kNvwFax91T&_nc_oc=AdknC2f8Opj1JFXLNEGspw7Y904dTcSs2BlOlSIV5cKF9UvCSMvpekucuox5YzHZyDU&_nc_zt=23&_nc_ht=scontent.fcai20-5.fna&_nc_gid=9r409FICO8aK9o7EKmEPIQ&oh=00_Afixd5e8aMld--z_e039dlBvOv6g1ny8yn9Wg5HNgTet7Q&oe=6925542F",
+                "https://scontent.fcai20-5.fna.fbcdn.net/v/t39.30808-6/585791088_122103244629122002_2044412549461639064_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_ohc=9CJYXU897hUQ7kNvwEjR1dU&_nc_oc=AdnA-l3W--6QM344EYvlQfXRDKNxsUfJEbIZWBK0OXarlmcjMYCEhVE70F7Pk1jd1zQ&_nc_zt=23&_nc_ht=scontent.fcai20-5.fna&_nc_gid=9r409FICO8aK9o7EKmEPIQ&oh=00_AfirD_2zrBxRU-5WNsnVrKVJkbkKbUrrBiPHEZDAtsJmOQ&oe=69255D60"
+            ]
+        },
+        { id: 2, title: 'الفصل الثاني: صرخة في وادي السيليكون', summary: 'يتعمق الانفصال عندما ترفض فريدة زيارة عائلية بسبب ضعف الإنترنت، وتكشف عن صرخة يائسة للمساعدة في منشور قديم لم يفهمه أحد.', fullContent: chapter2AR },
+        { id: 3, title: 'الفصل الثالث: السقوط الحر', summary: 'تتصاعد حالة فريدة إلى غيبوبة نفسية، حيث تفشل في الاستجابة لمعلمها وتكتشف رسوبها، لكن الصدمة الحقيقية تأتي من خبر مأساوي عن طالبة أخرى.', fullContent: chapter3AR },
+        { id: 4, title: 'الفصل الرابع: شظايا المرآة السوداء', summary: 'يواجه الأب فريدة بكذبها، وفي ذروة الغضب، يحطم هاتفها. هذا الانهيار المادي يطلق العنان لانهيار عاطفي كامل، وتدرك فريدة الحقيقة المأساوية وراء نداءاتها الصامتة.', fullContent: chapter4AR },
+        { id: 5, title: 'الفصل الخامس: العودة إلى الحياة (Offline)', summary: 'تبدأ المصالحة بدعم صامت من الأم، تليها خطوات عملية نحو التعافي. حوار صادق مع الأب يعيد بناء الثقة، ويضع قواعد جديدة لمستقبل أفضل.', fullContent: chapter5AR },
         { id: 6, title: 'الفصل السادس: البذرة الجديدة (الفعل المشترك)', summary: 'تتحول المصالحة إلى فعل مشترك، حيث تزرع العائلة وردة بيضاء كرمز للأمل. تبدأ فريدة في تحقيق انتصارات صغيرة، وتعود الأجواء الدافئة إلى مائدة العشاء.', fullContent: chapter6AR },
         { id: 7, title: 'الفصل السابع: المواجهة (الإعلان عن الانتصار)', summary: 'تعلن فريدة انتصارها في عرض تقديمي مؤثر، محولةً قصتها الشخصية إلى مصدر إلهام للآخرين. لم تعد ضحية، بل أصبحت مرشدة تساعد الآخرين في رحلتهم.', fullContent: chapter7AR },
         { id: 8, title: 'الفصل الثامن: الهدوء (الإزهار الحقيقي)', summary: 'يعود الهدوء والتوازن إلى حياة العائلة. في مشهد ختامي رمزي، تقف فريدة على السطح، والوردة البيضاء قد أزهرت بالكامل، رمزًا لحياتها الجديدة المكتملة.', fullContent: chapter8AR },
@@ -268,7 +279,7 @@ export const translations = {
     // Testimonials
     testimonialsTitle: 'ماذا قالوا عن رحلتهم؟',
     testimonials: [
-      {
+       {
         quote: 'الحقيقة إني سعيدة بكم المبدعين إللي أ/ محمد عبدالستار وفريقه واحد منهم في بلدنا الحلوة زى شباب كتير مبدعين يفرحوا بجد.. كل الأمنيات الصادقة بالتوفيق والنجاح والتفوق بإذن اللّٰه تعالي.',
         author: 'د/ يارا عبد القوي - محررة صحفية واعلامية'
       },
@@ -419,11 +430,22 @@ export const translations = {
       { id: 'omar', name: 'Omar (Brother)', age: 12, role: 'Innocent attempts and sincere communication', description: 'Represents innocence and an attempt to understand what is happening, offering simple ways to reconnect with his sister.' },
     ],
     storyChapters: [
-        { id: 1, title: 'Chapter 1: The Double Room and the Silent Table', summary: 'A silent family dinner highlights 17-year-old Farida\'s digital isolation, her father\'s pain, and her room\'s visual split between reality and social media.', fullContent: chapter1EN },
-        { id: 2, title: 'Chapter 2: The First Crack.. Cry of the Black Rose', summary: 'Farida\'s disconnect deepens as she prioritizes internet over family, while an old, cryptic post reveals her silent cry for help.', fullContent: chapter2EN },
-        { id: 3, title: 'Chapter 3: The Unveiling.. The World in a Hum', summary: 'Farida\'s dissociation intensifies into a "psychological coma," leading to her failing a class, but a tragic news about another student serves as a shocking wake-up call.', fullContent: chapter3EN },
-        { id: 4, title: 'Chapter 4: The Great Collapse.. The Price of a Lie', summary: 'The conflict peaks when Farida\'s father confronts her lies and smashes her phone, triggering a complete emotional breakdown and a painful realization for Farida.', fullContent: chapter4EN },
-        { id: 5, title: 'Chapter 5: The Calm Before the Storm (A New Page)', summary: 'The family begins a slow reconciliation with a new "no-screen" rule, leading to an honest, trust-rebuilding conversation between Farida and her father.', fullContent: chapter5EN },
+        { 
+            id: 1, 
+            title: 'Chapter 1: Escape to the Blue Light', 
+            summary: 'A silent family dinner highlights 17-year-old Farida\'s digital isolation, her father\'s pain, and her room\'s visual split between reality and social media.', 
+            fullContent: chapter1EN,
+            images: [
+                "https://scontent.fcai20-1.fna.fbcdn.net/v/t39.30808-6/585421236_122103244581122002_5510319638998045162_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_ohc=qVHVbDPjrJkQ7kNvwEIrnsK&_nc_oc=AdnpNmdbSuGRxcvbSK4ZfDqiX5KcVRp-EjJ3APoZbHflwE31DRC4FtRQTe0axH2XTrg&_nc_zt=23&_nc_ht=scontent.fcai20-1.fna&_nc_gid=9r409FICO8aK9o7EKmEPIQ&oh=00_AfjiWOJcXQBEmXw_TE0FQdrpBriBOqajC6jLu4sxCuR-pQ&oe=6925643C",
+                "https://scontent.fcai20-6.fna.fbcdn.net/v/t39.30808-6/585558521_122103244473122002_3370008520812185552_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_ohc=zjuSu0EGIcEQ7kNvwF0vqB7&_nc_oc=AdmP9vPxWll33yDZI4QyHJWP0Rj5o5IA_HKfXutepRX4HIVtAO_5UCF6NAyYYFS45jg&_nc_zt=23&_nc_ht=scontent.fcai20-6.fna&_nc_gid=9r409FICO8aK9o7EKmEPIQ&oh=00_AfjzNTVehaMflKNqyA1LW7_AODTs2s8o3dUsFsuhD2q_ww&oe=69255945",
+                "https://scontent.fcai20-5.fna.fbcdn.net/v/t39.30808-6/587208727_122103244389122002_7281313954621388638_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_ohc=thks_NSfGoIQ7kNvwFax91T&_nc_oc=AdknC2f8Opj1JFXLNEGspw7Y904dTcSs2BlOlSIV5cKF9UvCSMvpekucuox5YzHZyDU&_nc_zt=23&_nc_ht=scontent.fcai20-5.fna&_nc_gid=9r409FICO8aK9o7EKmEPIQ&oh=00_Afixd5e8aMld--z_e039dlBvOv6g1ny8yn9Wg5HNgTet7Q&oe=6925542F",
+                "https://scontent.fcai20-5.fna.fbcdn.net/v/t39.30808-6/585791088_122103244629122002_2044412549461639064_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_ohc=9CJYXU897hUQ7kNvwEjR1dU&_nc_oc=AdnA-l3W--6QM344EYvlQfXRDKNxsUfJEbIZWBK0OXarlmcjMYCEhVE70F7Pk1jd1zQ&_nc_zt=23&_nc_ht=scontent.fcai20-5.fna&_nc_gid=9r409FICO8aK9o7EKmEPIQ&oh=00_AfirD_2zrBxRU-5WNsnVrKVJkbkKbUrrBiPHEZDAtsJmOQ&oe=69255D60"
+            ]
+        },
+        { id: 2, title: 'Chapter 2: A Scream in Silicon Valley', summary: 'Farida\'s disconnect deepens as she prioritizes internet over family, while an old, cryptic post reveals her silent cry for help.', fullContent: chapter2EN },
+        { id: 3, title: 'Chapter 3: Free Fall', summary: 'Farida\'s dissociation intensifies into a "psychological coma," leading to her failing a class, but a tragic news about another student serves as a shocking wake-up call.', fullContent: chapter3EN },
+        { id: 4, title: 'Chapter 4: Shards of the Black Mirror', summary: 'The conflict peaks when Farida\'s father confronts her lies and smashes her phone, triggering a complete emotional breakdown and a painful realization for Farida.', fullContent: chapter4EN },
+        { id: 5, title: 'Chapter 5: Return to Life (Offline)', summary: 'The family begins a slow reconciliation with a new "no-screen" rule, leading to an honest, trust-rebuilding conversation between Farida and her father.', fullContent: chapter5EN },
         { id: 6, title: 'Chapter 6: The New Seed (Shared Action)', summary: 'The family\'s healing becomes a shared activity as they plant a white rose symbolizing hope. Farida achieves small victories, and warmth returns to the dinner table.', fullContent: chapter6EN },
         { id: 7, title: 'Chapter 7: The Confrontation (Declaring Victory)', summary: 'Farida publicly shares her story in a powerful school presentation, transforming her personal struggle into a source of inspiration and guidance for others.', fullContent: chapter7EN },
         { id: 8, title: 'Chapter 8: The Calm (True Blooming)', summary: 'A new calm settles over the family. The story concludes with Farida on the rooftop at sunset, her white rose in full bloom, symbolizing her renewed life.', fullContent: chapter8EN },
@@ -585,7 +607,7 @@ export const translations = {
     // Testimonials
     testimonialsTitle: 'What they said about their journey',
     testimonials: [
-        {
+       {
             quote: "Truthfully, I am happy with the number of creative people like Mr. Mohamed Abd El-Sattar and his team in our beautiful country, just like many creative youths who truly bring joy. All sincere wishes for success and excellence, God willing.",
             author: "Dr. Yara Abd El-Qawi - Journalist & Media Personality"
         },

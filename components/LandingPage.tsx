@@ -224,18 +224,20 @@ const LandingPage: React.FC<LandingPageProps> = ({ navigateTo, scrollToSection }
               </p>
           </div>
           
-          <button
-            onClick={() => navigateTo('story')}
-            style={{ animationDelay: '450ms' }}
-            className="group relative overflow-hidden text-white font-bold py-2.5 px-6 md:py-3 md:px-10 rounded-full text-sm md:text-base flex items-center gap-2 transition-all duration-300 hover:scale-105 shadow-[0_0_15px_rgba(139,92,246,0.4)] hover:shadow-[0_0_20px_rgba(139,92,246,0.6)] logo-float mb-2 animate-entrance opacity-0"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] opacity-100"></div>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#8b5cf6] to-[#3b82f6] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <span className="relative z-10 tracking-wide">{t('exploreTheStory')}</span>
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 md:h-5 md:w-5 relative z-10 transition-transform duration-300 ease-in-out group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
+          {/* Separated Animation Container to allow Float to work */}
+          <div className="animate-entrance opacity-0 mb-2" style={{ animationDelay: '450ms' }}>
+              <button
+                onClick={() => navigateTo('story')}
+                className="group relative overflow-hidden text-white font-bold py-2.5 px-6 md:py-3 md:px-10 rounded-full text-sm md:text-base flex items-center gap-2 transition-all duration-300 hover:scale-105 shadow-[0_0_15px_rgba(139,92,246,0.4)] hover:shadow-[0_0_20px_rgba(139,92,246,0.6)] logo-float"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] opacity-100"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-[#8b5cf6] to-[#3b82f6] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <span className="relative z-10 tracking-wide">{t('exploreTheStory')}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 md:h-5 md:w-5 relative z-10 transition-transform duration-300 ease-in-out group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+          </div>
 
           <p className="text-[10px] sm:text-xs text-text-light/60 font-medium tracking-wider animate-entrance opacity-0" style={{ animationDelay: '550ms' }}>{t('mainQuote')}</p>
         </div>

@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import type { StoryChapter } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
 import Icon, { IconName } from './Icon';
@@ -20,6 +20,28 @@ const StoryChapterViewer: React.FC<StoryChapterViewerProps> = ({ chapter, allCha
   const hasNext = currentIndex < allChapters.length - 1;
 
   const paragraphs = chapter.fullContent.split('\n').filter(p => p.trim() !== '');
+
+  // State for Full Screen Image Modal
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  
+  // Ref for scrolling the comic strip
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollContainerRef.current) {
+        const { clientWidth } = scrollContainerRef.current;
+        const scrollAmount = clientWidth * 0.75; // Scroll 75% of view
+        // In RTL context:
+        // Scrolling negative X moves visually to the LEFT (Next items in reading order usually)
+        // Scrolling positive X moves visually to the RIGHT
+        const sign = direction === 'left' ? -1 : 1;
+        
+        scrollContainerRef.current.scrollBy({
+            left: sign * scrollAmount,
+            behavior: 'smooth'
+        });
+    }
+  };
 
   return (
     <div className="max-w-5xl mx-auto animate-fade-in">
@@ -50,35 +72,95 @@ const StoryChapterViewer: React.FC<StoryChapterViewerProps> = ({ chapter, allCha
             </div>
         </div>
 
-         <div className="mb-8 text-center">
-            <a 
-              href="https://www.facebook.com/offlinemeegypt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative overflow-hidden inline-flex items-center justify-center text-white font-bold py-3 px-8 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_15px_rgba(139,92,246,0.4)]"
-            >
-                <div className="absolute inset-0 bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] opacity-100"></div>
-                <div className="absolute inset-0 bg-gradient-to-r from-[#8b5cf6] to-[#3b82f6] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <span className="relative z-10">{t('watchIllustratedStory')}</span>
-                <span className="relative z-10 transition-transform duration-300 ease-in-out group-hover:-translate-x-1">
-                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                    </svg>
-                </span>
-            </a>
-        </div>
+        {/* Comic Images Renderer - Horizontal Scroll with Navigation Arrows */}
+        {chapter.images && chapter.images.length > 0 && (
+             <div className="relative group/slider mb-12">
+                
+                {/* Right Arrow (Visual Right - Previous in RTL context mostly, or just scroll right) */}
+                <button 
+                    onClick={() => scroll('right')}
+                    className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 bg-surface/80 backdrop-blur-md border border-border-light text-teal p-3 rounded-full shadow-xl hover:bg-teal hover:text-white transition-all duration-300 opacity-0 group-hover/slider:opacity-100 translate-x-2 group-hover/slider:translate-x-0 hidden md:flex"
+                    aria-label="Scroll Right"
+                >
+                     <Icon name="arrow-right" className="h-6 w-6" />
+                </button>
+
+                {/* Scroll Container */}
+                <div 
+                    ref={scrollContainerRef}
+                    className="flex flex-nowrap gap-4 overflow-x-auto pb-6 snap-x snap-mandatory px-1 scroll-smooth no-scrollbar" 
+                >
+                    {chapter.images.map((imgSrc, index) => (
+                        <button 
+                            key={index} 
+                            onClick={() => setSelectedImage(imgSrc)}
+                            className="flex-shrink-0 w-[85%] sm:w-[45%] md:w-[32%] snap-center rounded-xl overflow-hidden border border-border-light shadow-lg transition-transform duration-300 hover:scale-[1.02] relative group cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-teal"
+                        >
+                            <img 
+                                src={imgSrc} 
+                                alt={`Panel ${index + 1}`} 
+                                className="w-full h-auto object-cover"
+                                loading="lazy"
+                            />
+                            
+                            {/* Ordered Number Badge - High Contrast */}
+                            <div className="absolute top-3 right-3 z-20 bg-black text-white text-lg font-black w-8 h-8 flex items-center justify-center rounded-full border-2 border-white shadow-lg">
+                                {index + 1}
+                            </div>
+
+                            {/* Hover Overlay with Zoom Icon */}
+                            <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <div className="bg-black/50 p-2 rounded-full backdrop-blur-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </button>
+                    ))}
+                </div>
+
+                {/* Left Arrow (Visual Left - Next in RTL) */}
+                <button 
+                    onClick={() => scroll('left')}
+                    className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 bg-surface/80 backdrop-blur-md border border-border-light text-teal p-3 rounded-full shadow-xl hover:bg-teal hover:text-white transition-all duration-300 opacity-0 group-hover/slider:opacity-100 -translate-x-2 group-hover/slider:translate-x-0 hidden md:flex"
+                    aria-label="Scroll Left"
+                >
+                     <Icon name="arrow-left" className="h-6 w-6" />
+                </button>
+
+             </div>
+        )}
+
+         {(!chapter.images || chapter.images.length === 0) && (
+            <div className="mb-8 text-center">
+                <a 
+                href="https://www.facebook.com/offlinemeegypt"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative overflow-hidden inline-flex items-center justify-center text-white font-bold py-3 px-8 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_15px_rgba(139,92,246,0.4)]"
+                >
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] opacity-100"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#8b5cf6] to-[#3b82f6] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <span className="relative z-10">{t('watchIllustratedStory')}</span>
+                    <span className="relative z-10 transition-transform duration-300 ease-in-out group-hover:-translate-x-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        )}
         
+        {/* Text Content - Separators Removed */}
         <div className="story-prose text-text-dark/90">
           {paragraphs.map((paragraph, index) => (
-            <React.Fragment key={index}>
-              <p>{paragraph}</p>
-              {index < paragraphs.length -1 && <p className="separator"></p>}
-            </React.Fragment>
+             <p key={index} className="mb-6">{paragraph}</p>
           ))}
         </div>
       </article>
 
-      {/* Redesigned Navigation Bar */}
+      {/* Navigation Bar */}
       <div className="mt-12 flex flex-col items-center">
          <h3 className="text-sm md:text-base font-bold text-text-light uppercase tracking-wider mb-4">{t('allChapters')}</h3>
          
@@ -123,6 +205,37 @@ const StoryChapterViewer: React.FC<StoryChapterViewerProps> = ({ chapter, allCha
 
          </div>
       </div>
+
+      {/* Full Screen Image Modal - Top Aligned, Full Width */}
+      {selectedImage && (
+          <div 
+            className="fixed inset-0 z-[100] bg-black flex items-start justify-center animate-fade-in overflow-y-auto"
+            onClick={() => setSelectedImage(null)} 
+          >
+              {/* Close Button (X) */}
+              <button 
+                  onClick={(e) => { e.stopPropagation(); setSelectedImage(null); }}
+                  className="fixed top-4 right-4 z-[110] bg-black/50 hover:bg-red-600 text-white w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full transition-colors border-2 border-white/50 shadow-lg"
+                  aria-label="Close"
+              >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 md:h-8 md:w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+              </button>
+
+              <div 
+                className="relative w-full min-h-full flex items-start justify-center pt-0 md:pt-4 pb-10"
+                onClick={(e) => e.stopPropagation()}
+              >
+                  <img 
+                      src={selectedImage} 
+                      alt="Full Screen Comic Panel" 
+                      className="w-full max-w-6xl h-auto object-contain shadow-2xl" 
+                  />
+              </div>
+          </div>
+      )}
+
     </div>
   );
 };

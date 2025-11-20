@@ -1,6 +1,4 @@
 
-
-
 export type Section = 'home' | 'story' | 'insights' | 'interactive' | 'explore' | 'about' | 'chatbot' | 'studio' | 'contact';
 
 export interface QuizQuestion {
@@ -21,6 +19,7 @@ export interface StoryChapter {
   title: string;
   summary: string;
   fullContent: string;
+  images?: string[];
 }
 
 export interface Article {
