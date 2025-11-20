@@ -1,6 +1,7 @@
 
 
-export type Section = 'home' | 'story' | 'insights' | 'interactive' | 'explore' | 'about';
+
+export type Section = 'home' | 'story' | 'insights' | 'interactive' | 'explore' | 'about' | 'chatbot' | 'studio' | 'contact';
 
 export interface QuizQuestion {
   question: string;

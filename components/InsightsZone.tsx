@@ -1,22 +1,21 @@
 
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import Icon, { IconName } from './Icon';
 
 const InfoCard: React.FC<{ title: string; children: React.ReactNode; icon: React.ReactNode; conclusion: string; }> = ({ title, children, icon, conclusion }) => (
-  <div className="bg-surface/50 backdrop-blur-lg border border-border-light rounded-lg shadow-lg p-6 flex flex-col hover:border-teal/50 transition-all duration-300 transform hover:-translate-y-1 h-full">
+  <div className="bg-surface border border-border-light rounded-lg shadow-lg p-6 flex flex-col hover:border-teal/50 transition-all duration-300 transform hover:-translate-y-1 h-full">
     <div className="flex items-center mb-4">
       <div 
-        style={{backgroundImage: 'radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0) 100%)'}}
-        className="rounded-full p-3 me-4 flex-shrink-0"
+        className="rounded-full p-3 me-4 flex-shrink-0 bg-cream border border-border-light"
       >
         {icon}
       </div>
       <h3 className="text-xl font-bold text-text-dark text-start">{title}</h3>
     </div>
     <div className="text-text-light text-start flex-grow">{children}</div>
-    <p className="text-magenta font-bold text-center mt-4 pt-4 border-t border-border-light/50">"{conclusion}"</p>
+    <p className="text-teal font-bold text-center mt-4 pt-4 border-t border-border-light/50">"{conclusion}"</p>
   </div>
 );
 
@@ -48,13 +47,13 @@ const InsightsZone: React.FC = () => {
             <InfoCard 
               key={info.id}
               title={content.title}
-              icon={<Icon name={info.iconName as IconName} className="h-6 w-6" />}
+              icon={<Icon name={info.iconName as IconName} className="h-6 w-6 text-teal" />}
               conclusion={content.conclusion}
             >
               <ul className="space-y-3 mt-4">
                 {content.points.map((point: string, index: number) => 
                   <li key={index} className="flex items-start">
-                    <Icon name="bullet-circle" className="w-5 h-5 me-3 mt-1 flex-shrink-0" />
+                    <Icon name="bullet-circle" className="w-5 h-5 me-3 mt-1 flex-shrink-0 text-teal" />
                     <span dangerouslySetInnerHTML={{ __html: point }} />
                   </li>
                 )}

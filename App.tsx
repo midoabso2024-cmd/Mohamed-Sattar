@@ -1,5 +1,4 @@
 
-
 import React, { useState, useCallback, useEffect } from 'react';
 import type { Section, Article, StoryChapter } from './types';
 import Header from './components/Header';
@@ -13,15 +12,23 @@ import ArticleViewer from './components/ArticleViewer';
 import StoryChapterViewer from './components/StoryChapterViewer';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import AboutProject from './components/AboutProject';
+import IntroAnimation from './components/IntroAnimation';
 
 const AppContent: React.FC = () => {
+  const [showIntro, setShowIntro] = useState(true);
   const [currentSection, setCurrentSection] = useState<Section>('home');
   const [viewingArticle, setViewingArticle] = useState<Article | null>(null);
   const [viewingChapter, setViewingChapter] = useState<StoryChapter | null>(null);
   
   const { t } = useLanguage();
-  const chapters: StoryChapter[] = t('storyChapters');
-  const articles: Article[] = t('articles');
+  
+  // Defensive programming: Ensure these are arrays before using them
+  const rawChapters = t('storyChapters');
+  const chapters: StoryChapter[] = Array.isArray(rawChapters) ? rawChapters : [];
+
+  const rawArticles = t('articles');
+  const articles: Article[] = Array.isArray(rawArticles) ? rawArticles : [];
+
   const baseTitle = 'Offline-Me: فصلت عشان أعيش';
 
   useEffect(() => {
@@ -35,6 +42,16 @@ const AppContent: React.FC = () => {
     }
     document.title = sectionTitle ? `${sectionTitle} | ${baseTitle}` : baseTitle;
   }, [currentSection, viewingArticle, viewingChapter, t, baseTitle]);
+
+  // Handle scrolling for specific sections (like contact)
+  useEffect(() => {
+      if (currentSection === 'contact') {
+          const footerElement = document.getElementById('footer-section');
+          if (footerElement) {
+              footerElement.scrollIntoView({ behavior: 'smooth' });
+          }
+      }
+  }, [currentSection]);
 
 
   const clearView = () => {
@@ -114,26 +131,39 @@ const AppContent: React.FC = () => {
         return <InsightsZone />;
       case 'interactive':
         return <LandingPage navigateTo={navigateTo} scrollToSection="quiz" />;
+      case 'chatbot':
+        return <LandingPage navigateTo={navigateTo} scrollToSection="chatbot" />;
+      case 'studio':
+        return <LandingPage navigateTo={navigateTo} scrollToSection="studio" />;
       case 'explore':
         return <ExploreLibrary articles={articles} onSelectArticle={handleSelectArticle} />;
       case 'about':
         return <AboutProject />;
+      case 'contact':
+        return <LandingPage navigateTo={navigateTo} />; // Will scroll to footer via useEffect
       default:
         return <LandingPage navigateTo={navigateTo} />;
     }
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header 
-        navigateTo={navigateTo} 
-        currentSection={currentSection} 
-      />
-      <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {renderContent()}
-      </main>
-      <Footer navigateTo={navigateTo} />
-    </div>
+    <>
+      {showIntro && <IntroAnimation onComplete={() => setShowIntro(false)} />}
+      <div className={`min-h-screen flex flex-col ${showIntro ? 'hidden' : 'flex'}`}>
+        <Header 
+            navigateTo={navigateTo} 
+            currentSection={currentSection} 
+        />
+        {/* CRITICAL: Fixed top margin (mt-16) is maintained to preserve logo position/layout 
+            even when the header is visually hidden. This prevents the content from jumping up. */}
+        <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-16 sm:mt-16">
+            {renderContent()}
+        </main>
+        <div id="footer-section">
+            <Footer navigateTo={navigateTo} />
+        </div>
+      </div>
+    </>
   );
 };
 

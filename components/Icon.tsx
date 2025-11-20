@@ -9,7 +9,7 @@ export type IconName =
   | 'article-psychology' | 'article-detox' | 'article-bluelight' | 'article-minimalism' | 'article-fomo' | 'article-nature' | 'article-dumbphone' | 'article-hobbies'
   | 'article-default' | 'story-default' | 'bullet-circle'
   | 'char-farida' | 'char-father' | 'char-mother' | 'char-omar'
-  | 'test-timer' | 'studio' | 'info-circle';
+  | 'test-timer' | 'studio' | 'info-circle' | 'email';
 
 interface IconProps {
   name: IconName;
@@ -63,6 +63,9 @@ const Icon: React.FC<IconProps> = ({ name, className = 'h-6 w-6' }) => {
         );
     case 'info-circle':
       iconPath = <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />;
+      break;
+    case 'email':
+      iconPath = <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />;
       break;
     // Character Icons
     case 'char-farida': strokeWidth = 1.5; iconPath = <><path d="M12 12a3 3 0 100-6 3 3 0 000 6z" /><path fillRule="evenodd" clipRule="evenodd" d="M12 14.5c-4.14 0-7.5 2.01-7.5 4.5V20h15v-1c0-2.49-3.36-4.5-7.5-4.5z" /></>; break;

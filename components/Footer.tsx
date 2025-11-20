@@ -2,6 +2,7 @@
 import React from 'react';
 import type { Section } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
+import Icon from './Icon';
 
 const SocialLink: React.FC<{ href: string, children: React.ReactNode }> = ({ href, children }) => (
     <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-text-light hover:text-teal transition-colors duration-300">
@@ -36,6 +37,12 @@ const Footer: React.FC<FooterProps> = ({ navigateTo }) => {
                 <SocialLink href="https://www.tiktok.com/@offlinemeegypt">{t('socialTiktok')}</SocialLink>
                  <SocialLink href="https://www.youtube.com/@offlinemeegypt">{t('socialYoutube')}</SocialLink>
             </div>
+             <div className="pt-2">
+                <a href="mailto:sattar82x@gmail.com" className="font-bold text-base flex items-center justify-center md:justify-start gap-2 bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] text-transparent bg-clip-text hover:opacity-80 transition-opacity">
+                    <Icon name="email" className="h-5 w-5 text-[#3b82f6]" />
+                    <span>{t('contactUs')}</span>
+                </a>
+            </div>
           </div>
 
           {/* Column 2: Quick Links */}
@@ -56,9 +63,6 @@ const Footer: React.FC<FooterProps> = ({ navigateTo }) => {
               <p><span className="font-bold text-text-dark">{t('storyAndArt')}</span> {t('authors')}</p>
               <p><span className="font-bold text-text-dark">{t('supervisedBy')}</span> {t('supervisors')}</p>
             </div>
-             <div>
-                <a href="mailto:sattar82x@gmail.com" className="font-bold bg-gradient-to-r from-teal to-violet text-transparent bg-clip-text">{t('contactUs')}</a>
-            </div>
             <div className="pt-2">
               <h4 className="font-bold text-text-dark">{t('disclaimer')}</h4>
               <p>{t('disclaimerText')}</p>
@@ -66,8 +70,50 @@ const Footer: React.FC<FooterProps> = ({ navigateTo }) => {
           </div>
 
         </div>
-        <div className="text-center mt-12 pt-8 border-t border-border-light/50">
-            <p className="text-xs">{t('copyrightText', { year: new Date().getFullYear() })}</p>
+        
+        {/* Copyright and Logo Section - Stacked Vertically */}
+        <div className="mt-12 pt-8 border-t border-border-light/50 flex flex-col items-center justify-center gap-6 opacity-80 hover:opacity-100 transition-opacity">
+            <p className="text-xs text-text-light/60 text-center">{t('copyrightText', { year: new Date().getFullYear() })}</p>
+            
+            {/* Styled Footer Title - Positioned below copyright */}
+            <div 
+                className="relative select-none flex flex-col items-center justify-center leading-none scale-90"
+                style={{
+                    transform: "rotate(-6deg) skewX(-6deg)",
+                }}
+            >
+                 <div className="grid place-items-center" style={{ transform: 'scaleY(1.3)' }}>
+                     {/* Back Layer: Gradient Stroke */}
+                     <span 
+                        className="col-start-1 row-start-1 text-lg font-bold italic tracking-widest uppercase whitespace-nowrap"
+                        style={{
+                            fontFamily: "'Oswald', sans-serif",
+                            WebkitTextStroke: '1.5px transparent',
+                            backgroundImage: 'linear-gradient(to left, #a78bfa, #3b82f6)',
+                            WebkitBackgroundClip: 'text',
+                            color: 'transparent',
+                            zIndex: -1,
+                            filter: 'drop-shadow(0 0 1px rgba(59, 130, 246, 0.5))',
+                            padding: '0 0.2em'
+                        }}
+                        aria-hidden="true"
+                     >
+                        OFFLINE-ME
+                     </span>
+                     
+                     {/* Front Layer: White Fill */}
+                     <span 
+                        className="col-start-1 row-start-1 text-lg font-bold italic tracking-widest uppercase whitespace-nowrap"
+                        style={{
+                            fontFamily: "'Oswald', sans-serif",
+                            color: '#ffffff',
+                            padding: '0 0.2em'
+                        }}
+                     >
+                        OFFLINE-ME
+                     </span>
+                 </div>
+            </div>
         </div>
       </div>
     </footer>

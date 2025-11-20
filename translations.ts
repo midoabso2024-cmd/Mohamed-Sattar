@@ -1,3 +1,4 @@
+
 // AR Content
 import chapter1AR from './data/ar/chapters/1';
 import chapter2AR from './data/ar/chapters/2';
@@ -74,7 +75,12 @@ export const translations = {
     quickAccessStudio: 'الاستوديو',
     quickAccessExplore: 'استكشف',
     quickAccessAbout: 'عن المشروع',
+    quickAccessTestimonials: 'ماذا قالوا',
+    testimonialsSubtitle_nav: 'عن رحلتهم في الإدمان الرقمي',
     aboutSubtitle: 'معلومات أكثر عن المشروع وصانعيه',
+    aboutIntroTitle: 'نبذة عن المشروع',
+    aboutIntroText: 'مشروع تخرج رقمي متكامل يهدف لمعالجة ظاهرة إدمان الهواتف الذكية من خلال السرد القصصي البصري والمحتوى التفاعلي المُعزَّز بالذكاء الاصطناعي.',
+    aboutIntroButton: 'اعرف المزيد عن المشروع وصناعه',
     aboutFacultyLogoAlt: 'شعار كلية الإعلام - جامعة القاهرة',
     exploreTheStory: 'استكشف القصة',
     exploreProjectSections: 'أقسام المشروع',
@@ -93,7 +99,7 @@ export const translations = {
     characters: [
       { id: 'farida', name: 'فريدة', age: 17, role: 'البطلة في صراع مع الذات', description: 'شابة ذكية وموهوبة، لكنها وقعت في فخ العزلة الرقمية، وتبحث عن طريق للعودة إلى حياتها الحقيقية.' },
       { id: 'father', name: 'محمد (الأب)', age: 50, role: 'الحزن المكتوم والقرار الحاسم', description: 'يرمز إلى الندم على ترك الأمور تصل إلى هذا الحد، واتخاذ قرار صعب من أجل حب ابنته.' },
-      { id: 'mother', name: 'ليلى (الأم)', age: 45, role: 'الدعم غير المشروط والاحتواء', description: 'تمثل القلب الحنون للعائلة، الذي يقدم الحب والدعم حتى في أصعب الظروف.' },
+      { id: 'mother', name: 'ليلى (الأم)', age: 45, role: 'الدعم غير المشروط والاحتواء', description: 'يمثل القلب الحنون للعائلة، الذي يقدم الحب والدعم حتى في أصعب الظروف.' },
       { id: 'omar', name: 'عمر (الأخ)', age: 12, role: 'المحاولة البريئة والتواصل الصادق', description: 'يمثل البراءة ومحاولة فهم ما يحدث، ويقدم طرقًا بسيطة لإعادة التواصل مع أخته.' },
     ],
     storyChapters: [
@@ -174,6 +180,7 @@ export const translations = {
     interactiveZoneTitle: 'اختبر نفسك',
     interactiveZoneSubtitle: 'أدوات تفاعلية لمساعدتك على تقييم وفهم عاداتك الرقمية.',
     quizTitle: 'اختبار الإدمان الرقمي',
+    quizCardSubtitle: 'هل أنت المتحكم في هاتفك أم هو المسيطر؟ اكتشف الحقيقة الآن.',
     quizProgress: 'السؤال {current} من {total}',
     quizQuestions: [
       { question: 'هل أول شيء تفعله عند الاستيقاظ هو التحقق من هاتفك؟', options: [{ text: 'دائماً', score: 3 }, { text: 'أحياناً', score: 2 }, { text: 'نادراً', score: 1 }] },
@@ -198,23 +205,23 @@ export const translations = {
     suggestionInsights: 'بيانات ورؤى',
     suggestionLibrary: 'تصفح المكتبة',
     suggestionTitle: 'لمعلومات ونصائح أكثر...',
-    usageTrackerTitle: 'عداد ساعات الاستخدام',
-    usageTrackerSubtitle: 'كم ساعة تقضيها على هاتفك يوميًا؟ اختر النطاق الأقرب لك.',
-    usageTrackerHourRanges: [
-        { text: '0-1 ساعة', value: 1, range: 'أقل من ساعة' },
-        { text: '1-3 ساعات', value: 3, range: 'ساعة إلى 3 ساعات' },
-        { text: '4-6 ساعات', value: 6, range: '4 إلى 6 ساعات' },
-        { text: '7-9 ساعات', value: 9, range: '7 إلى 9 ساعات' },
-        { text: '10-12 ساعة', value: 12, range: '10 إلى 12 ساعة' },
-        { text: 'أكثر من 12 ساعة', value: 15, range: 'أكثر من 12 ساعة' },
-    ],
-    usageTrackerResults: {
-        good: { title: 'استخدامك في النطاق الآمن', description: 'أنت تتحكم جيدًا في وقت شاشتك.' },
-        warning: { title: 'استخدامك مرتفع ويتطلب الانتباه', description: 'حاول تخصيص وقت أطول للأنشطة غير الرقمية.' },
-        danger: { title: 'استخدامك في منطقة الخطر', description: 'هذا المستوى من الاستخدام قد يؤثر سلبًا على صحتك وعلاقاتك.' },
+    
+    // Usage Tracker (Updated)
+    usageTrackerTitle: 'محلل وقت الشاشة',
+    usageTrackerSubtitle: 'اسحب المؤشر لترى التأثير الحقيقي لساعات استخدامك.',
+    usageHoursLabel: 'ساعة يومياً',
+    usageStatsTitle: 'ماذا يعني هذا الرقم؟',
+    usageStatDays: 'أيام مفقودة سنوياً',
+    usageStatBooks: 'كتب كان يمكن قراءتها',
+    usageStatWalk: 'كيلومترات مشي ضائعة',
+    usageBatteryLabel: 'بطارية طاقتك الواقعية',
+    usageTrackerAnalysis: {
+        safe: { title: 'منطقة الأمان', desc: 'أنت تسيطر على وقتك ببراعة. استمر هكذا!' },
+        moderate: { title: 'انتبه!', desc: 'بدأ الوقت يتسرب من بين يديك. حاول تقليص ساعة يومياً.' },
+        danger: { title: 'خطر الانفصال', desc: 'أنت تقضي جزءاً ضخماً من حياتك في عالم افتراضي. هذا ناقوس خطر!' },
+        extreme: { title: 'حالة طوارئ', desc: 'أنت تقريباً تعيش داخل الشاشة. تحتاج لتدخل فوري لاستعادة حياتك.' }
     },
-    usageResultText: 'أنت تقضي <b>{range}</b> من يومك.',
-    usageResultPercentage: '{percentage}% من يومك قد ضاع!',
+
     // Explore Library
     libraryTitle: 'المكتبة',
     librarySubtitle: 'مقالات وقصص ملهمة لمساعدتك في رحلتك نحو التوازن الرقمي.',
@@ -261,9 +268,26 @@ export const translations = {
     // Testimonials
     testimonialsTitle: 'ماذا قالوا عن رحلتهم؟',
     testimonials: [
-      { quote: 'قصة فريدة جعلتني أرى عاداتي الرقمية بشكل مختلف. شكراً لكم!', author: 'مستخدم سعيد' },
-      { quote: 'الأدوات التفاعلية بسيطة ومفيدة جداً. ساعدتني على فهم أين يذهب وقتي.', author: 'قارئة' },
-      { quote: 'لأول مرة أشعر بأنني أستطيع السيطرة على هاتفي، وليس العكس. مشروع ملهم!', author: 'طالب جامعي' },
+      {
+        quote: 'الحقيقة إني سعيدة بكم المبدعين إللي أ/ محمد عبدالستار وفريقه واحد منهم في بلدنا الحلوة زى شباب كتير مبدعين يفرحوا بجد.. كل الأمنيات الصادقة بالتوفيق والنجاح والتفوق بإذن اللّٰه تعالي.',
+        author: 'د/ يارا عبد القوي - محررة صحفية واعلامية'
+      },
+      { 
+        quote: 'قصة تفاعلية رقمية بمنظور مختلف...جواها مضمون هادف وواقعي بيمسنا كلنا.. قدرتوا تاخذوني في رحلة تفاعلية متميزة سرحت بخيالي معاكم في تفاصيل القصة.. وخلتوني اقرر اخلي بالي اكثر من تعاملاتي الرقمية واستخدم ادوات الذكاء الاصطناعي بشكل احترافي.. كل التحية والتقدير لكل فريق العمل',
+        author: 'د/ ماهيتاب جمال - مدرس بقسم الإذاعة والتلفزيون - كلية الإعلام - جامعة القاهرة'
+      },
+      { 
+        quote: 'مشروع متكامل وشيق ومتشوقة لمعرفة نهاية القصة. أدعم فريق العمل وتمنياتي لكم بالتوفيق.',
+        author: 'أ/ رشا فهمي - إعلامية ومذيعة بالتلفزيون المصري'
+      },
+      { 
+        quote: 'الإنتاج الفني فعلاً بالذكاء الاصطناعي ولكن فكرة القصة تمس بشكل مباشر واقعنا الحالي. بذلنا الكثير من المجهود فريقي وأنا للخروج بشكل متكامل للمشروع، بفضل ما تعلمناه من أساتذة الإعلام بكلية الإعلام جامعة القاهرة.',
+        author: 'محمد عبد الستار - مؤسس المشروع'
+      },
+      {
+        quote: 'من أقوى القصص اللي بتكشف إزاي الإدمان الرقمي ممكن يسحب حياتنا من غير ما نحس. رحلة البطلة من السقوط للنجاح مكتوبة بصدق، ونقطة التحوّل مؤثرة وعميقة جدًا. قصة تستحق المشاهدة… لأنها بتحكي عننا كلنا.',
+        author: 'أ/ فاطمة فهمى الجهينى - منسق أول بشركة NJT'
+      },
     ],
 
     // Footer
@@ -300,6 +324,7 @@ export const translations = {
     studioActionSave: "حفظ الصورة",
     studioActionRetry: "إعادة المحاولة",
     studioActionCopy: "نسخ الوصف",
+    studioActionExpand: "تكبير الصورة",
     studioAspectRatio: "أبعاد الصورة:",
     aspect_1_1: "مربع",
     aspect_4_3: "أفقي",
@@ -308,29 +333,27 @@ export const translations = {
     aspect_9_16: "قصة",
     
     // About Project
-    aboutProjectContent: `## I. الهوية والرسالة الأساسية
-**"Offline-Me: فصلت عشان أعيش"** هو مشروع تخرج رقمي متكامل يهدف إلى معالجة ظاهرة الإدمان على الهواتف الذكية (Nomophobia) والعزلة الاجتماعية الناتجة عنها، وذلك من خلال منهجية فريدة تجمع بين **السرد القصصي البصري العميق** و **المحتوى التوعوي التفاعلي** المُعزَّز بالذكاء الاصطناعي.
-*   **القصة المحورية:** تتبع المنصة الرحلة الدرامية للبطلة **فريدة (17 عامًا)** على مدى ثمانية فصول، حيث تتصاعد عزلتها الرقمية، وتؤدي إلى الانهيار، لتنتهي رحلتها بالتعافي واكتساب التوازن.
-*   **الأسلوب الفني والإخراجي:** يعتمد المشروع على أسلوب بصري هجين (Hybrid Aesthetic) يمزج بين **الظلال الحادة والواقعية القوية (Marvel/Vertigo Style)** وبين **الرمزية اللونية المأخوذة من المانجا**. التناقض البصري هو جوهر القصة: **الضوء الأزرق البارد** (رمز الإدمان والعزلة) مقابل **الضوء الأصفر الدافئ** (رمز العائلة والتعافي).
-## II. مخرجات المشروع الرقمية والوظيفية
-تم تصميم الموقع ليكون امتدادًا حيويًا للقصة، حيث يجمع بين الفن والوظيفة والتفاعل:
-1.  **القصة المصورة المتسلسلة (Webtoon):** العرض البصري لـ **49 لوحة** فنية عالية الدقة، مُنفَّذة بأسلوب التمرير العمودي (Vertical Scroll) لتعزيز الإيقاع الدرامي.
-2.  **مركز القياس التفاعلي:** يضم الموقع اختبارين لتقييم سلوك المستخدم:
-    *   **اختبار Nomophobia التفاعلي:** أداة لتقييم مستوى إدمان الموبايل (10 أسئلة).
-    *   **اختبار ساعات الاستخدام:** أداة لقياس عدد الساعات التي يقضيها المستخدم على هاتفه، مع تقديم رؤى تحليلية فورية.
-3.  **أقسام المحتوى التفاعلي:** يتضمن الموقع أقسامًا مُتخصصة مثل **"بيانات ورؤى"** (للمعلومات والنصائح المدعمة بالحقائق)، **"تصفح المكتبة"** (للمقالات والتجارب السابقة)، و**أداة المساعد الذكي** (AI Assistant) للإجابة على استفسارات المستخدمين حول الإدمان الرقمي.
-4.  **أداة رسم الصور (AI Comic Generator):** تم تصميم أداة ذكاء اصطناعي لرسم الصور على طريقة قصتنا المصورة (الأسلوب الهجين) كأحد مخرجات المشروع.
-5.  **الانتشار الرقمي:** إنشاء محتوى رقمي متكامل (إنفوجرافيك، فيديوجرافيك، فيديوهات قصصية) وربطه بصفحات السوشيال ميديا للمشروع.
-## III. طاقم العمل والإشراف الأكاديمي
-هذا المشروع هو نتاج جهود فريق من طلاب **ماجستير الإعلام الرقمي والأمن المعلوماتي** بكلية الإعلام، **جامعة القاهرة**، دفعة 2025/2026.
-**الإشراف الأكاديمي:**
-تم المشروع تحت إشراف الدكتورة **سحر مصطفي** والدكتورة **سماح الشهاوي**.
-**فريق التنفيذ:**
-تكون فريق المشروع من ثلاثة أعضاء، حيث تولى كل منهم محورًا تخصصيًا:
-*   **محمد عبد الستار:** مهندس الحلول التكنولوجية والذكاء الاصطناعي (AI Solutions Architect)؛ مسؤول عن **التوليد البصري والتقني للقصة** (صور، محتوى، وبناء البنية التحتية للموقع).
-*   **محمود فليفل:** صانع المحتوى السردي والدرامي (Narrative Content Developer)؛ مسؤول عن **الرؤية القصصية، وكتابة السيناريو الأدبي والإخراج الدرامي** (وكذلك سيناريوهات حلقات البودكاست).
-*   **فاطمة فهمي:** قائد إدارة المشروع والتسويق الرقمي (Digital Marketing & Project Governance)؛ مسؤولة عن **تنظيم سير العمل، وإدارة الحملات الترويجية عبر السوشيال ميديا**.
-**الهدف النهائي:** يهدف مشروع "Offline-Me" إلى تحويل السرد القصصي إلى أداة للتوعية والتحفيز، ليُثبت أن فهم الأزمة والاعتراف بها هو الخطوة الأولى نحو إيجاد التوازن واستعادة الحياة الحقيقية.`,
+    aboutProjectContent: `## اولا: الهوية والرسالة الأساسية
+**"Offline-Me: فصلت عشان أعيش" هو مشروع تخرج رقمي متكامل يهدف إلى معالجة ظاهرة إدمان الهواتف الذكية (Nomophobia) والعزلة الاجتماعية الناتجة عنها، وذلك من خلال منهجية فريدة تجمع بين السرد القصصي البصري العميق و المحتوى التوعوي التفاعلي المُعزَّز بالذكاء الاصطناعي.**
+*   القصة المحورية: تتبع المنصة الرحلة الدرامية للبطلة فريدة (17 عامًا) على مدى ثمانية فصول، حيث تتصاعد عزلتها الرقمية، وتؤدي إلى الانهيار، لتنتهي رحلتها بالتعافي واكتساب التوازن.
+*   الأسلوب الفني والإخراجي: يعتمد المشروع على أسلوب بصري هجين (Hybrid Aesthetic) يمزج بين الظلال الحادة والواقعية القوية (Marvel/Vertigo Style) وبين الرمزية اللونية المأخوذة من المانجا. التناقض البصري هو جوهر القصة: الضوء الأزرق البارد (رمز الإدمان والعزلة) مقابل الضوء الأصفر الدافئ (رمز العائلة والتعافي).
+## ثانيا: مخرجات المشروع الرقمية والوظيفية
+**تم تصميم الموقع ليكون امتدادًا حيويًا للقصة، حيث يجمع بين الفن والوظيفة والتفاعل:**
+*   القصة المصورة المتسلسلة (Webtoon): العرض البصري لـ 49 لوحة فنية عالية الدقة، مُنفَّذة بأسلوب التمرير العمودي (Vertical Scroll) لتعزيز الإيقاع الدرامي.
+*   مركز القياس التفاعلي: يضم الموقع اختبارين لتقييم سلوك المستخدم:
+    *   اختبار Nomophobia التفاعلي: أداة لتقييم مستوى إدمان الموبايل (10 أسئلة).
+    *   اختبار ساعات الاستخدام: أداة لقياس عدد الساعات التي يقضيها المستخدم على هاتفه، مع تقديم رؤى تحليلية فورية.
+*   أقسام المحتوى التفاعلي: يتضمن الموقع أقسامًا مُتخصصة مثل "بيانات ورؤى" (للمعلومات والنصائح المدعمة بالحقائق)، "تصفح المكتبة" (للمقالات والتجارب السابقة)، وأداة المساعد الذكي (AI Assistant) للإجابة على استفسارات المستخدمين حول الإدمان الرقمي.
+*   أداة رسم الصور (AI Comic Generator): تم تصميم أداة ذكاء اصطناعي لرسم الصور على طريقة قصتنا المصورة (الأسلوب الهجين) كأحد مخرجات المشروع.
+*   الانتشار الرقمي: إنشاء محتوى رقمي متكامل (إنفوجرافيك، فيديوجرافيك، فيديوهات قصصية) وربطه بصفحات السوشيال ميديا للمشروع.
+## ثالثا: طاقم العمل والإشراف الأكاديمي
+**هذا المشروع هو نتاج جهود فريق من طلاب ماجستير الإعلام الرقمي والأمن المعلوماتي بكلية الإعلام، جامعة القاهرة، دفعة 2025/2026.**
+*   الإشراف الأكاديمي: تم المشروع تحت إشراف الدكتورة سحر مصطفي والدكتورة سماح الشهاوي.
+*   فريق التنفيذ: تكون فريق المشروع من ثلاثة أعضاء، حيث تولى كل منهم محورًا تخصصيًا:
+    *   محمد عبد الستار: مهندس الحلول التكنولوجية والذكاء الاصطناعي (AI Solutions Architect)؛ مسؤول عن التوليد البصري والتقني للقصة (صور، محتوى، وبناء البنية التحتية للموقع).
+    *   محمود فليفل: صانع المحتوى السردي والدرامي (Narrative Content Developer)؛ مسؤول عن الرؤية القصصية، وكتابة السيناريو الأدبي والإخراج الدرامي (وكذلك سيناريوهات حلقات البودكاست).
+    *   فاطمة فهمي: قائد إدارة المشروع والتسويق الرقمي (Digital Marketing & Project Governance)؛ مسؤولة عن تنظيم سير العمل، وإدارة الحملات الترويجية عبر السوشيال ميديا.
+**الهدف النهائي: يهدف مشروع "Offline-Me" إلى تحويل السرد القصصي إلى أداة للتوعية والتحفيز، ليُثبت أن فهم الأزمة والاعتراف بها هو الخطوة الأولى نحو إيجاد التوازن واستعادة الحياة الحقيقية.**`,
   },
   en: {
     // General
@@ -368,7 +391,12 @@ export const translations = {
     quickAccessStudio: 'Studio',
     quickAccessExplore: 'Explore',
     quickAccessAbout: 'About Project',
+    quickAccessTestimonials: 'Testimonials',
+    testimonialsSubtitle_nav: 'About their journey in digital addiction',
     aboutSubtitle: 'More about the project and its creators',
+    aboutIntroTitle: 'About The Project',
+    aboutIntroText: 'An integrated digital project addressing smartphone addiction through visual storytelling and interactive AI-enhanced content.',
+    aboutIntroButton: 'Learn more about the project and its creators',
     aboutFacultyLogoAlt: 'Faculty of Mass Communication - Cairo University Logo',
     exploreTheStory: 'Explore The Story',
     exploreProjectSections: 'Project Sections',
@@ -392,7 +420,7 @@ export const translations = {
     ],
     storyChapters: [
         { id: 1, title: 'Chapter 1: The Double Room and the Silent Table', summary: 'A silent family dinner highlights 17-year-old Farida\'s digital isolation, her father\'s pain, and her room\'s visual split between reality and social media.', fullContent: chapter1EN },
-        { id: 2, title: 'Chapter 2: The First Crack.. Cry of the Black Rose', summary: 'Farida\'s disconnect deepens as she prioritizes internet over family, while an old, misunderstood social media post reveals her silent cry for help.', fullContent: chapter2EN },
+        { id: 2, title: 'Chapter 2: The First Crack.. Cry of the Black Rose', summary: 'Farida\'s disconnect deepens as she prioritizes internet over family, while an old, cryptic post reveals her silent cry for help.', fullContent: chapter2EN },
         { id: 3, title: 'Chapter 3: The Unveiling.. The World in a Hum', summary: 'Farida\'s dissociation intensifies into a "psychological coma," leading to her failing a class, but a tragic news about another student serves as a shocking wake-up call.', fullContent: chapter3EN },
         { id: 4, title: 'Chapter 4: The Great Collapse.. The Price of a Lie', summary: 'The conflict peaks when Farida\'s father confronts her lies and smashes her phone, triggering a complete emotional breakdown and a painful realization for Farida.', fullContent: chapter4EN },
         { id: 5, title: 'Chapter 5: The Calm Before the Storm (A New Page)', summary: 'The family begins a slow reconciliation with a new "no-screen" rule, leading to an honest, trust-rebuilding conversation between Farida and her father.', fullContent: chapter5EN },
@@ -469,6 +497,7 @@ export const translations = {
     interactiveZoneTitle: 'Test Yourself',
     interactiveZoneSubtitle: 'Interactive tools to help you assess and understand your digital habits.',
     quizTitle: 'Digital Addiction Test',
+    quizCardSubtitle: 'Are you in control of your phone, or is it controlling you? Discover the truth now.',
     quizProgress: 'Question {current} of {total}',
     quizQuestions: [
       { question: 'Is the first thing you do when you wake up to check your phone?', options: [{ text: 'Always', score: 3 }, { text: 'Sometimes', score: 2 }, { text: 'Rarely', score: 1 }] },
@@ -493,23 +522,23 @@ export const translations = {
     suggestionInsights: 'Data & Insights',
     suggestionLibrary: 'Browse Library',
     suggestionTitle: 'For more information and tips...',
-    usageTrackerTitle: 'Usage Hours Counter',
-    usageTrackerSubtitle: 'How many hours do you spend on your phone daily? Choose the closest range.',
-    usageTrackerHourRanges: [
-        { text: '0-1 hours', value: 1, range: 'less than an hour' },
-        { text: '1-3 hours', value: 3, range: '1 to 3 hours' },
-        { text: '4-6 hours', value: 6, range: '4 to 6 hours' },
-        { text: '7-9 hours', value: 9, range: '7 to 9 hours' },
-        { text: '10-12 hours', value: 12, range: '10 to 12 hours' },
-        { text: 'More than 12 hours', value: 15, range: 'more than 12 hours' },
-    ],
-    usageTrackerResults: {
-        good: { title: 'Your usage is in the safe range', description: 'You control your screen time well.' },
-        warning: { title: 'Your usage is high and requires attention', description: 'Try to allocate more time to non-digital activities.' },
-        danger: { title: 'Your usage is in the danger zone', description: 'This level of use can negatively affect your health and relationships.' },
+    
+    // Usage Tracker (Updated)
+    usageTrackerTitle: 'Screen Time Analyst',
+    usageTrackerSubtitle: 'Drag the slider to see the real impact of your daily usage.',
+    usageHoursLabel: 'hours/day',
+    usageStatsTitle: 'What does this mean?',
+    usageStatDays: 'Days lost per year',
+    usageStatBooks: 'Books you could have read',
+    usageStatWalk: 'km you could have walked',
+    usageBatteryLabel: 'Real Life Battery',
+    usageTrackerAnalysis: {
+        safe: { title: 'Safe Zone', desc: 'You are mastering your time. Keep it up!' },
+        moderate: { title: 'Warning!', desc: 'Time is slipping away. Try to cut back by one hour.' },
+        danger: { title: 'Disconnection Risk', desc: 'You are spending a huge chunk of life online. This is a wake-up call.' },
+        extreme: { title: 'Emergency', desc: 'You are practically living inside the screen. Immediate action needed.' }
     },
-    usageResultText: 'You spend <b>{range}</b> of your day.',
-    usageResultPercentage: '{percentage}% of your day is lost!',
+    
     // Explore Library
     libraryTitle: 'Library',
     librarySubtitle: 'Inspiring articles and stories to help you on your journey to digital balance.',
@@ -556,9 +585,26 @@ export const translations = {
     // Testimonials
     testimonialsTitle: 'What they said about their journey',
     testimonials: [
-      { quote: 'Farida\'s story made me see my own digital habits differently. Thank you!', author: 'Happy User' },
-      { quote: 'The interactive tools are simple and very helpful. They helped me understand where my time goes.', author: 'A Reader' },
-      { quote: 'For the first time, I feel like I can control my phone, not the other way around. Inspiring project!', author: 'University Student' },
+        {
+            quote: "Truthfully, I am happy with the number of creative people like Mr. Mohamed Abd El-Sattar and his team in our beautiful country, just like many creative youths who truly bring joy. All sincere wishes for success and excellence, God willing.",
+            author: "Dr. Yara Abd El-Qawi - Journalist & Media Personality"
+        },
+        {
+            quote: "A digital interactive story with a different perspective... it has meaningful and realistic content that touches us all. You took me on a unique interactive journey where my imagination wandered through the story details... You made me decide to be more mindful of my digital interactions and use AI tools professionally. All respect and appreciation to the whole team.",
+            author: "Dr. Mahitab Gamal - Lecturer, Radio & TV Dept - Faculty of Mass Comm - Cairo University"
+        },
+        {
+            quote: "An integrated and interesting project, and I am eager to know the end of the story. I support the team and wish you all the best.",
+            author: "Ms. Rasha Fahmy - Media Personality & TV Presenter"
+        },
+        {
+            quote: "The artistic production is indeed AI-generated, but the story idea directly touches our current reality. My team and I exerted a lot of effort to produce an integrated project, thanks to what we learned from the professors at the Faculty of Mass Communication, Cairo University.",
+            author: "Mohamed Abd El-Sattar - Project Founder"
+        },
+        {
+            quote: "One of the most powerful stories revealing how digital addiction can drain our lives without us noticing. The protagonist's journey from fall to success is written with honesty. A story worth watching... because it speaks about all of us.",
+            author: "Ms. Fatma Fahmy El-Gohary - Senior Coordinator at NJT"
+        }
     ],
     
     // Footer
@@ -585,46 +631,45 @@ export const translations = {
     studioButton: "Draw the Scene",
     studioLoadingMessages: [
         "Inking the shadows...",
-        "Farida is choosing the colors...",
+        "Farida is choosing colors...",
         "Final touches on the scene...",
-        "Mixing the colors now...",
-        "The artwork will appear in just a moment..."
+        "Blending colors now...",
+        "Just a few moments..."
     ],
     studioResultTitle: "Your masterpiece is ready!",
-    studioError: "Sorry, an error occurred while creating the image. This may be due to safety policies or a connection issue. Try a different description.",
+    studioError: "Sorry, something went wrong while creating the image. This might be due to safety policies or a connection issue. Try a different description.",
     studioActionSave: "Save Image",
-    studioActionRetry: "Try Again",
+    studioActionRetry: "Retry",
     studioActionCopy: "Copy Prompt",
-    studioAspectRatio: "Aspect Ratio:",
+    studioActionExpand: "Expand Image",
+    studioAspectRatio: "Image Aspect Ratio:",
     aspect_1_1: "Square",
     aspect_4_3: "Landscape",
     aspect_3_4: "Portrait",
-    aspect_16_9: "Widescreen",
+    aspect_16_9: "Wide",
     aspect_9_16: "Story",
-
-    // About Project
-    aboutProjectContent: `## I. Core Identity and Mission
-**"Offline-Me: I Disconnected to Live"** is an integrated digital graduation project aimed at addressing the phenomenon of smartphone addiction (Nomophobia) and the resulting social isolation. It employs a unique methodology that combines **deep visual storytelling** with **interactive, AI-enhanced educational content**.
-*   **Central Story:** The platform follows the dramatic eight-chapter journey of the protagonist, **Farida (17 years old)**, as her digital isolation escalates, leading to a breakdown, and culminating in her recovery and the discovery of balance.
-*   **Artistic Style and Direction:** The project utilizes a Hybrid Aesthetic, blending **sharp shadows and strong realism (Marvel/Vertigo Style)** with **color symbolism drawn from Manga**. Visual contrast is the story's core: **cold blue light** (symbolizing addiction and isolation) versus **warm yellow light** (symbolizing family and recovery).
-## II. Digital and Functional Project Outputs
-The website is designed as a dynamic extension of the story, combining art, functionality, and interaction:
-1.  **Webtoon Series:** A visual presentation of **49 high-definition art panels**, executed in a vertical scroll format to enhance the dramatic pacing.
-2.  **Interactive Assessment Center:** The site features two tests to evaluate user behavior:
-    *   **Interactive Nomophobia Test:** A 10-question tool to assess the level of mobile phone addiction.
-    *   **Usage Hours Test:** A tool to measure the number of hours a user spends on their phone, providing immediate analytical insights.
-3.  **Interactive Content Sections:** The site includes specialized sections like **"Data & Insights"** (for fact-based information and tips), **"Browse Library"** (for articles and past experiences), and an **AI Assistant** to answer user queries about digital addiction.
-4.  **AI Comic Generator:** An AI tool was designed to generate images in our comic's hybrid style as a project deliverable.
-5.  **Digital Outreach:** Creation of integrated digital content (infographics, videographics, story videos) linked to the project's social media pages.
-## III. Team and Academic Supervision
-This project is the result of the efforts of a team of **Master of Digital Media and Information Security** students at the Faculty of Mass Communication, **Cairo University**, class of 2025/2026.
-**Academic Supervision:**
-The project was supervised by Dr. **Sahar Mostafa** and Dr. **Samah El-Shahawy**.
-**Execution Team:**
-The project team consisted of three members, each handling a specialized focus:
-*   **Mohamed Abd El-Sattar:** AI Solutions Architect; responsible for the **visual and technical generation of the story** (images, content, and website infrastructure).
-*   **Mahmoud Fleifel:** Narrative Content Developer; responsible for the **story vision, literary and dramatic scriptwriting** (as well as podcast episode scripts).
-*   **Fatma Fahmy:** Digital Marketing & Project Governance Lead; responsible for **workflow organization and managing promotional campaigns across social media**.
-**Ultimate Goal:** The "Offline-Me" project aims to transform storytelling into a tool for awareness and motivation, proving that understanding and acknowledging the crisis is the first step toward finding balance and reclaiming real life.`,
+    
+    // About Project (English Placeholder or Translation if needed, keeping Arabic for now as requested in previous turns or standardizing)
+    aboutProjectContent: `## First: Identity and Core Message
+**"Offline-Me: Disconnected to Live" is an integrated digital graduation project aimed at addressing the phenomenon of smartphone addiction (Nomophobia) and the resulting social isolation, through a unique methodology that combines deep visual storytelling and interactive educational content enhanced by artificial intelligence.**
+*   Core Story: The platform follows the dramatic journey of the protagonist Farida (17 years old) over eight chapters, where her digital isolation escalates, leads to a breakdown, and ends with her recovery and gaining balance.
+*   Artistic and Directorial Style: The project relies on a Hybrid Aesthetic that blends sharp shadows and strong realism (Marvel/Vertigo Style) with color symbolism taken from Manga. Visual contrast is the essence of the story: cold blue light (symbol of addiction and isolation) versus warm yellow light (symbol of family and recovery).
+## Second: Digital and Functional Project Outputs
+**The site is designed to be a vital extension of the story, combining art, function, and interaction:**
+*   Serialized Illustrated Story (Webtoon): Visual display of 49 high-resolution art panels, executed in a Vertical Scroll style to enhance dramatic pacing.
+*   Interactive Measurement Center: The site includes two tests to assess user behavior:
+    *   Interactive Nomophobia Test: A tool to assess the level of mobile addiction (10 questions).
+    *   Usage Hours Test: A tool to measure the number of hours a user spends on their phone, providing immediate analytical insights.
+*   Interactive Content Sections: The site includes specialized sections such as "Data & Insights" (for fact-supported information and tips), "Browse Library" (for articles and previous experiences), and the AI Assistant tool to answer user queries about digital addiction.
+*   AI Comic Generator: An AI tool designed to draw images in the style of our comic story (the hybrid style) as one of the project outputs.
+*   Digital Spread: Creating integrated digital content (infographics, videographics, story videos) and linking it to the project's social media pages.
+## Third: The Team and Academic Supervision
+**This project is the result of the efforts of a team of students from the Master of Digital Media and Information Security at the Faculty of Mass Communication, Cairo University, Class of 2025/2026.**
+*   Academic Supervision: The project was conducted under the supervision of Dr. Sahar Mostafa and Dr. Samah El-Shahawy.
+*   Implementation Team: The project team consisted of three members, each handling a specialized axis:
+    *   Mohamed Abd El-Sattar: AI Solutions Architect; responsible for visual and technical generation of the story (images, content, and building the site infrastructure).
+    *   Mahmoud Fleifel: Narrative Content Developer; responsible for the narrative vision, writing the literary script, and dramatic direction (as well as podcast episode scripts).
+    *   Fatma Fahmy: Digital Marketing & Project Governance Lead; responsible for organizing workflow and managing promotional campaigns via social media.
+**Final Goal: The "Offline-Me" project aims to turn storytelling into a tool for awareness and motivation, proving that understanding and acknowledging the crisis is the first step towards finding balance and reclaiming real life.**`
   }
 };
